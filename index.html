@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>심플 사주 상담</title>
+</head>
+<body>
+    <h1>심플 사주 상담</h1>
+    <form id="sajuForm">
+        <label>이름: <input type="text" name="name" required></label><br><br>
+        <label>생년월일시 (YYYY-MM-DD HH): <input type="text" name="birth" required></label><br><br>
+        <label>성별:
+            <select name="gender" required>
+                <option value="남성">남성</option>
+                <option value="여성">여성</option>
+            </select>
+        </label><br><br>
+        <button type="submit">사주 분석</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+        document.getElementById("sajuForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const name = e.target.name.value;
+            const birth = e.target.birth.value;
+            const gender = e.target.gender.value;
+
+            // 심플 분석 로직 (데모)
+            let result = `<h2>${name}님의 사주 분석 결과</h2>`;
+            result += `<p>출생일: ${birth}</p>`;
+            result += `<p>성별: ${gender}</p>`;
+            result += "<p>올해는 대인관계에서 좋은 기회가 생기고, 금전운이 점진적으로 상승하는 흐름입니다.</p>";
+            result += "<p>건강은 체력 관리에 조금 더 신경 쓰시면 좋겠습니다.</p>";
+
+            document.getElementById("result").innerHTML = result;
+        });
+    </script>
+</body>
+</html>
